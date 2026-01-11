@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Success - Custom Dictionary</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <div class="container">
+        <div class="glass-card" style="text-align: center;">
+            <div style="font-size: 4rem; margin-bottom: 1rem;">✅</div>
+            <h1>Harvest Complete!</h1>
+            <p class="subtitle">Successfully added <strong>{{ count }}</strong> new words to your custom dictionary.</p>
+
+            <div
+                style="background: rgba(16, 185, 129, 0.1); border: 1px solid var(--accent-success); padding: 1.5rem; border-radius: 16px; margin: 2rem 0; color: var(--accent-success);">
+                These words will now be automatically ignored in all future analyses.
+            </div>
+
+            <a href="{{ url_for('index') }}" class="btn-primary"
+                style="text-decoration: none; display: inline-block;">Back to Home</a>
+        </div>
+    </div>
+</body>
+
+</html>

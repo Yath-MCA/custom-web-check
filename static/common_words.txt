@@ -1,0 +1,762 @@
+MEDICAL
+
+diabetes mellitus
+hypertension
+hypotension
+asthma
+bronchitis
+pneumonia
+tuberculosis
+influenza
+covid-19
+myocardial infarction
+angina pectoris
+heart failure
+arrhythmia
+stroke
+cerebral infarction
+epilepsy
+migraine
+parkinson disease
+alzheimer disease
+multiple sclerosis
+anemia
+leukemia
+lymphoma
+thrombocytopenia
+hemophilia
+cirrhosis
+hepatitis
+fatty liver disease
+pancreatitis
+gastritis
+peptic ulcer
+gastroesophageal reflux
+crohn disease
+ulcerative colitis
+irritable bowel syndrome
+chronic kidney disease
+renal failure
+urinary tract infection
+nephritis
+kidney stone
+osteoporosis
+osteoarthritis
+rheumatoid arthritis
+gout
+lupus erythematosus
+psoriasis
+eczema
+dermatitis
+acne vulgaris
+melanoma
+basal cell carcinoma
+squamous cell carcinoma
+breast cancer
+lung cancer
+colorectal cancer
+prostate cancer
+cervical cancer
+ovarian cancer
+endometriosis
+polycystic ovary syndrome
+infertility
+erectile dysfunction
+benign prostatic hyperplasia
+depression
+anxiety disorder
+bipolar disorder
+schizophrenia
+
+brain
+cerebellum
+spinal cord
+skull
+rib
+sternum
+vertebra
+pelvis
+femur
+tibia
+fibula
+humerus
+radius
+ulna
+muscle
+tendon
+ligament
+cartilage
+skin
+epidermis
+dermis
+heart
+atrium
+ventricle
+aorta
+vein
+artery
+capillary
+lung
+alveoli
+bronchus
+trachea
+esophagus
+stomach
+duodenum
+jejunum
+ileum
+colon
+liver
+spleen
+pancreas
+kidney
+ureter
+bladder
+urethra
+
+paracetamol
+ibuprofen
+aspirin
+diclofenac
+morphine
+fentanyl
+lidocaine
+amoxicillin
+azithromycin
+ceftriaxone
+ciprofloxacin
+metformin
+insulin
+glibenclamide
+atorvastatin
+rosuvastatin
+amlodipine
+losartan
+enalapril
+metoprolol
+propranolol
+omeprazole
+pantoprazole
+ondansetron
+salbutamol
+budesonide
+prednisolone
+hydrocortisone
+levothyroxine
+warfarin
+heparin
+
+PHYSICS
+
+length
+mass
+time
+current
+temperature
+luminous intensity
+meter
+kilogram
+second
+ampere
+kelvin
+mole
+candela
+newton
+joule
+watt
+pascal
+hertz
+coulomb
+volt
+ohm
+tesla
+weber
+henry
+farad
+
+speed of light
+planck constant
+boltzmann constant
+avogadro constant
+gravitational constant
+elementary charge
+gas constant
+stefan boltzmann constant
+
+electron
+proton
+neutron
+photon
+neutrino
+muon
+tau
+quark
+gluon
+boson
+fermion
+higgs boson
+positron
+
+force
+acceleration
+velocity
+momentum
+energy
+kinetic energy
+potential energy
+work
+power
+pressure
+density
+entropy
+enthalpy
+electric field
+magnetic field
+wavefunction
+frequency
+wavelength
+amplitude
+refraction
+diffraction
+interference
+relativity
+quantum mechanics
+
+CHEMISTRY
+
+hydrogen
+helium
+lithium
+beryllium
+boron
+carbon
+nitrogen
+oxygen
+fluorine
+neon
+sodium
+magnesium
+aluminum
+silicon
+phosphorus
+sulfur
+chlorine
+argon
+potassium
+calcium
+iron
+copper
+zinc
+silver
+gold
+mercury
+lead
+
+water
+hydrogen peroxide
+carbon dioxide
+carbon monoxide
+methane
+ethanol
+methanol
+glucose
+sucrose
+sodium chloride
+potassium chloride
+calcium carbonate
+sulfuric acid
+hydrochloric acid
+nitric acid
+acetic acid
+ammonia
+urea
+
+oxidation
+reduction
+combustion
+neutralization
+precipitation
+hydrolysis
+polymerization
+esterification
+electrolysis
+
+beaker
+test tube
+flask
+burette
+pipette
+graduated cylinder
+funnel
+retort stand
+crucible
+thermometer
+balance
+centrifuge
+spectrophotometer
+
+BIOLOGY
+
+cell division
+mitosis
+meiosis
+transcription
+translation
+replication
+photosynthesis
+respiration
+fermentation
+homeostasis
+metabolism
+digestion
+absorption
+excretion
+circulation
+reproduction
+
+gene
+allele
+genome
+chromosome
+dna
+rna
+codon
+mutation
+genotype
+phenotype
+dominant
+recessive
+homozygous
+heterozygous
+
+domain
+kingdom
+phylum
+class
+order
+family
+genus
+species
+
+BOTANY
+
+poaceae
+fabaceae
+solanaceae
+brassicaceae
+asteraceae
+rosaceae
+lamiaceae
+euphorbiaceae
+cucurbitaceae
+
+oryza
+triticum
+zea
+solanum
+brassica
+rosa
+helianthus
+mangifera
+ficus
+
+oryza sativa
+triticum aestivum
+zea mays
+solanum tuberosum
+solanum lycopersicum
+mangifera indica
+ficus religiosa
+helianthus annuus
+
+ZOOLOGY
+
+mammalia
+aves
+reptilia
+amphibia
+actinopterygii
+insecta
+arachnida
+crustacea
+
+primates
+carnivora
+artiodactyla
+perissodactyla
+rodentia
+chiroptera
+passeriformes
+coleoptera
+lepidoptera
+
+homo sapiens
+pan troglodytes
+canis lupus
+felis catus
+bos taurus
+elephas maximus
+panthera tigris
+gallus gallus
+apis mellifera
+
+
+COMMON WORDS
+
+be
+have
+do
+make
+go
+come
+take
+give
+use
+find
+work
+call
+try
+ask
+need
+feel
+leave
+put
+mean
+keep
+
+time
+year
+day
+people
+man
+woman
+child
+world
+life
+hand
+eye
+place
+work
+case
+point
+fact
+system
+group
+problem
+number
+
+good
+new
+first
+last
+long
+great
+little
+own
+other
+old
+right
+big
+high
+different
+small
+large
+next
+early
+young
+
+and
+or
+but
+because
+although
+while
+when
+where
+therefore
+however
+
+
+about
+above
+across
+after
+again
+against
+all
+am
+among
+an
+and
+another
+any
+anybody
+anyone
+anything
+anywhere
+are
+aren't
+around
+as
+ask
+at
+away
+
+be
+because
+been
+before
+being
+below
+between
+both
+but
+by
+
+can
+can't
+cannot
+come
+could
+couldn't
+
+did
+didn't
+do
+does
+doesn't
+doing
+don't
+down
+during
+
+each
+early
+enough
+even
+ever
+every
+everybody
+everyone
+everything
+everywhere
+f
+few
+find
+first
+for
+from
+full
+further
+
+get
+give
+go
+got
+
+had
+hadn't
+has
+hasn't
+have
+haven't
+having
+he
+he'd
+he'll
+he's
+her
+here
+here's
+hers
+herself
+him
+himself
+his
+how
+how's
+
+i'd
+i'll
+i'm
+i've
+if
+in
+into
+is
+isn't
+it
+it's
+its
+itself
+
+just
+
+keep
+
+last
+later
+least
+let
+like
+long
+
+made
+make
+many
+may
+me
+means
+might
+more
+most
+mustn't
+my
+myself
+
+never
+new
+no
+nobody
+nor
+not
+nothing
+now
+
+of
+off
+often
+on
+once
+only
+or
+other
+our
+ours
+ourselves
+out
+over
+own
+p
+people
+perhaps
+put
+r
+rather
+
+said
+same
+say
+see
+seem
+set
+shall
+shan't
+she
+she'd
+she'll
+she's
+should
+shouldn't
+show
+since
+so
+some
+somebody
+someone
+something
+sometimes
+soon
+such
+
+than
+that
+that's
+the
+their
+theirs
+them
+themselves
+then
+there
+there's
+these
+they
+they'd
+they'll
+they're
+they've
+this
+those
+through
+thus
+to
+too
+took
+toward
+
+under
+until
+up
+upon
+us
+use
+usually
+
+very
+
+was
+wasn't
+way
+we
+we'd
+we'll
+we're
+we've
+were
+weren't
+what
+what's
+when
+when's
+where
+where's
+which
+while
+who
+who's
+whom
+why
+why's
+will
+with
+won't
+would
+wouldn't
+
+yet
+you
+you'd
+you'll
+you're
+you've
+your
+yours
+yourself
+yourselves
+
+
+ability
+academy
+academies
+academic
+accident
+accidentally
+accommodate
+accommodated
+accommodating
+accommodation
+accessible
+afresh
+afield
+affords

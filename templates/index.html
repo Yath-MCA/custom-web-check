@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Word Compare - Analysis Tool</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <div class="container">
+        <div class="glass-card">
+            <h1>Custom Spell Checker</h1>
+            <p class="subtitle">Upload an HTML or XML file. We'll analyze the body content, ignore metadata and specific
+                classes, and flag words not found in our dictionary.</p>
+
+            <form action="{{ url_for('process') }}" method="POST" enctype="multipart/form-data" class="upload-form">
+                <div class="input-group">
+                    <label for="content">Upload Document</label>
+                    <input type="file" name="content" id="content" accept=".html,.xml,.txt,.log,.csv" required>
+                    <p style="font-size: 0.75rem; color: var(--text-muted); margin-top: 0.5rem;">
+                        Allowed formats: <strong>HTML, XML, TXT, LOG, CSV</strong>
+                    </p>
+                </div>
+
+                <div
+                    style="background: rgba(15, 23, 42, 0.3); padding: 1rem; border-radius: 12px; border: 1px solid var(--glass-border);">
+                    <p style="font-size: 0.8rem; color: var(--text-muted); margin: 0;">
+                        <span style="color: var(--primary-color);">ℹ️ Auto-Detection:</span>
+                        Structures like <code>&lt;book-body&gt;</code> are detected for HTML/XML.
+                        Classes like <code>.ref</code>, <code>.front</code>, <code>.back</code> are automatically
+                        ignored.
+                    </p>
+                </div>
+
+                <button type="submit" class="btn-primary">Run Analysis</button>
+            </form>
+            <div
+                style="margin-top: 1.5rem; text-align: center; font-size: 0.75rem; color: var(--text-muted); opacity: 0.8;">
+                Version: <span style="color: var(--primary-color); font-weight: 600;">{{ version }}</span> |
+                Core Updated: {{ last_update }}
+            </div>
+        </div>
+</body>
+
+</html>

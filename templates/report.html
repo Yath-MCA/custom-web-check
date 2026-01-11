@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Analysis Report - Word Compare</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <div class="container">
+        <div class="glass-card">
+            <h1>Spell-Check Results</h1>
+            <p class="subtitle">Words highlighted below were found in the <code>&lt;body&gt;</code> but were not found
+                in the common dictionary.</p>
+
+            <div class="stats-grid">
+                <div class="stat-item">
+                    <span class="stat-value">{{ results.unique_words }}</span>
+                    <span class="stat-label">Unique Words</span>
+                    <div style="font-size: 0.7rem; color: var(--text-muted);">{{ results.total_words }} total</div>
+                </div>
+                <div class="stat-item" style="border-color: var(--accent-warning);">
+                    <span class="stat-value" style="color: var(--accent-warning);">{{ results.unique_error_count
+                        }}</span>
+                    <span class="stat-label">Unique Errors</span>
+                    <div style="font-size: 0.7rem; color: var(--text-muted);">{{ results.total_error_count }}
+                        occurrences</div>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-value">{{ results.unique_common_count }}</span>
+                    <span class="stat-label">Unique Matches</span>
+                    <div style="font-size: 0.7rem; color: var(--text-muted);">{{ results.total_common_count }}
+                        occurrences</div>
+                </div>
+            </div>
+
+            <div class="log-section">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
+                    <h2 class="log-title" style="margin-bottom: 0;">Potential Spelling Errors</h2>
+                    {% if results.error_list %}
+                    <form action="{{ url_for('harvest') }}" method="POST">
+                        {% for word, count in results.error_list %}
+                        <input type="hidden" name="words" value="{{ word }}">
+                        {% endfor %}
+                        <button type="submit" class="btn-primary"
+                            style="padding: 0.5rem 1rem; font-size: 0.8rem; margin-top: 0; background: var(--accent-success);">
+                            Harvest All to Custom Dictionary
+                        </button>
+                    </form>
+                    {% endif %}
+                </div>
+                <div class="log-scroll">
+                    {% for word, count in results.error_list %}
+                    <div class="log-item">
+                        <span class="word-badge" style="color: var(--accent-warning);">{{ word }}</span>
+                        <span class="count-badge"
+                            style="background: rgba(245, 158, 11, 0.1); color: var(--accent-warning);">{{ count }}
+                            occurrences</span>
+                    </div>
+                    {% else %}
+                    <div class="log-item">No potential errors found! All words are in the dictionary.</div>
+                    {% endfor %}
+                </div>
+            </div>
+
+            <div class="log-section">
+                <h2 class="log-title">Common Words Found</h2>
+                <div class="log-scroll">
+                    {% for word, count in results.common_list %}
+                    <div class="log-item">
+                        <span class="word-badge">{{ word }}</span>
+                        <span class="count-badge">{{ count }} matches</span>
+                    </div>
+                    {% else %}
+                    <div class="log-item">No common words found.</div>
+                    {% endfor %}
+                </div>
+            </div>
+
+            <div style="margin-top: 3rem; text-align: center;">
+                <a href="{{ url_for('index') }}"
+                    style="color: var(--text-muted); text-decoration: none; font-size: 0.9rem; transition: color 0.3s;"
+                    onmouseover="this.style.color='var(--primary-color)'"
+                    onmouseout="this.style.color='var(--text-muted)'">← Process New Documents</a>
+            </div>
+            <div
+                style="margin-top: 1.5rem; text-align: center; font-size: 0.75rem; color: var(--text-muted); opacity: 0.8;">
+                Version: <span style="color: var(--primary-color); font-weight: 600;">{{ version }}</span> |
+                Core Updated: {{ last_update }}
+            </div>
+        </div>
+    </div>
+</body>
+
+</html>

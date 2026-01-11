@@ -1,0 +1,663 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Review Harvest - Word Compare</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        .container {
+            max-width: 1400px;
+            width: 95%;
+            height: 98vh;
+            padding: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .glass-card {
+            background: var(--card-bg);
+            backdrop-filter: blur(12px);
+            border: 1px solid var(--glass-border);
+            border-radius: 20px;
+            padding: 1.5rem;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: rgba(15, 23, 42, 0.3);
+        }
+
+        th,
+        td {
+            padding: 0.6rem 0.75rem;
+            text-align: left;
+            border-bottom: 1px solid var(--glass-border);
+            font-size: 0.9rem;
+        }
+
+        th {
+            background: #1e293b;
+            color: var(--primary-color);
+            position: sticky;
+            top: 0;
+            z-index: 10;
+            text-transform: uppercase;
+            font-size: 0.75rem;
+            letter-spacing: 0.05em;
+        }
+
+        .log-scroll {
+            flex-grow: 1;
+            overflow-y: auto;
+            border: 1px solid var(--glass-border);
+            border-radius: 12px;
+            margin-bottom: 1rem;
+            background: rgba(15, 23, 42, 0.4);
+        }
+
+        .status-badge {
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-size: 0.7rem;
+            font-weight: 700;
+        }
+
+        .status-checking {
+            background: rgba(99, 102, 241, 0.2);
+            color: #818cf8;
+        }
+
+        .status-is-known {
+            background: rgba(16, 185, 129, 0.2);
+            color: #34d399;
+        }
+
+        .status-is-unknown {
+            background: rgba(244, 63, 94, 0.2);
+            color: #fb7185;
+        }
+
+        .sticky-footer {
+            margin-top: auto;
+            padding-top: 1rem;
+            border-top: 1px solid var(--glass-border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .btn-secondary {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--glass-border);
+            color: var(--text-main);
+            padding: 0.5rem 1rem;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 0.85rem;
+            transition: all 0.2s;
+        }
+
+        .btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        h1 {
+            font-size: 1.4rem;
+            margin: 0;
+        }
+
+        p.subtitle {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            margin: 0;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <div class="glass-card">
+
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
+                <div>
+                    <h1 style="margin-bottom: 0.1rem;">Harvesting Review</h1>
+                    <div style="font-size: 0.7rem; color: var(--text-muted); margin-bottom: 0.5rem; opacity: 0.8;">
+                        Version: <span style="color: var(--primary-color); font-weight: 700;">{{ version }}</span> |
+                        Core Update: {{ last_update }}
+                    </div>
+                    <p class="subtitle">Validate and collect technical terms.</p>
+                </div>
+                <div style="display: flex; gap: 1rem; align-items: center;">
+                    <label
+                        style="font-size: 0.8rem; color: var(--text-muted); cursor: pointer; display: flex; align-items: center; gap: 0.4rem;">
+                        <input type="checkbox" id="autoProcess"> Auto-Advancing Rapid Flow
+                    </label>
+                    <button type="button" class="btn-secondary"
+                        style="color: #fb7185; border-color: #fb7185; background: rgba(244, 63, 94, 0.05);"
+                        onclick="clearSessionCache()">Clear Memory</button>
+                    <div
+                        style="display: flex; gap: 0.4rem; align-items: center; background: rgba(255,255,255,0.05); padding: 2px 5px; border-radius: 8px; border: 1px solid var(--glass-border);">
+                        <input type="text" id="singleCheckInput" placeholder="Quick Check..."
+                            style="background: transparent; border: none; color: white; outline: none; padding: 4px 8px; font-size: 0.85rem; width: 154px;">
+                        <button type="button" class="btn-primary"
+                            style="margin: 0; padding: 0.3rem 0.8rem; font-size: 0.75rem;"
+                            onclick="checkSingleWord()">Check</button>
+                    </div>
+                    <button type="button" id="startBtn" class="btn-primary" style="margin: 0; padding: 0.5rem 1.2rem;"
+                        onclick="startValidation()">Start Page Rapid Flow</button>
+                </div>
+            </div>
+
+            <div id="knownWordsArea"
+                style="background: rgba(15, 23, 42, 0.3); padding: 0.5rem 1rem; border-radius: 8px; margin-bottom: 1rem; display: none; border: 1px solid var(--glass-border);">
+                <div style="font-size: 0.75rem; color: var(--text-muted); display: flex; gap: 0.5rem;">
+                    <span style="color: var(--primary-color); font-weight: 800;">📖 KNOWN:</span>
+                    <span id="knownWordsList"
+                        style="flex: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;"></span>
+                </div>
+            </div>
+
+            <div class="log-scroll">
+                <table id="wordTable">
+                    <thead>
+                        <tr>
+                            <th style="width: 30px;"><input type="checkbox" id="selectAll"
+                                    onclick="toggleSelectAll(this)"></th>
+                            <th>Word Flagged</th>
+                            <th>API Status</th>
+                            <th>Dictionary Result</th>
+                            <th style="width: 180px;">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tableBody">
+                        <!-- Words injected by JS -->
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="sticky-footer">
+                <div class="pagination-controls" style="display: flex; gap: 0.5rem; align-items: center;">
+                    <button class="btn-secondary" style="padding: 0.4rem 1.2rem;" onclick="changePage(-1)">Prev</button>
+                    <span class="pageInfo"
+                        style="font-size: 0.85rem; color: var(--text-muted); min-width: 100px; text-align: center;">Page
+                        1 of 1</span>
+                    <button class="btn-secondary" style="padding: 0.4rem 1.2rem;" onclick="changePage(1)">Next</button>
+                </div>
+
+                <div style="display: flex; gap: 1rem; align-items: center; flex: 1; justify-content: center;">
+                    <div
+                        style="display: flex; align-items: center; background: rgba(255,255,255,0.05); padding: 2px 8px; border-radius: 8px; border: 1px solid var(--glass-border); width: 100%; max-width: 400px;">
+                        <span style="opacity: 0.5; margin-right: 5px;">🔍</span>
+                        <input type="text" id="tableSearch" placeholder="Filter results..." onkeyup="handleSearch()"
+                            style="background: transparent; border: none; color: white; outline: none; padding: 6px; font-size: 0.85rem; width: 100%;">
+                    </div>
+                </div>
+
+                <div id="bulkActions" style="display: flex; gap: 0.4rem; display: none; align-items: center;">
+                    <span
+                        style="font-size: 0.75rem; color: var(--text-muted); font-weight: 700; margin-right: 0.5rem;">COLLECT:</span>
+                    <button type="button" id="btnWiki" class="btn-primary"
+                        style="margin: 0; padding: 0.5rem 0.8rem; font-size: 0.75rem; background: #9c27b0;"
+                        onclick="saveByCategory('wiktionary', 'Wiktionary')">
+                        Wiktionary
+                    </button>
+                    <button type="button" id="btnScientific" class="btn-primary"
+                        style="margin: 0; padding: 0.5rem 0.8rem; font-size: 0.75rem; background: #e91e63;"
+                        onclick="saveByCategory('Scientific', 'Scientific')">
+                        Scientific
+                    </button>
+                    <button type="button" id="btnGeneral" class="btn-primary"
+                        style="margin: 0; padding: 0.5rem 0.8rem; font-size: 0.75rem; background: var(--primary-hover);"
+                        onclick="saveByCategory('General', 'General')">
+                        General
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script id="wordsData" type="application/json">
+        {{ words | tojson }}
+    </script>
+    <script>
+        const allWords = JSON.parse(document.getElementById('wordsData').textContent);
+        let filteredWords = [...allWords];
+        const pageSize = 20;
+        let currentPage = 1;
+
+        function getTotalPages() {
+            return Math.ceil(filteredWords.length / pageSize) || 1;
+        }
+
+        const sessionResults = {};
+        const knownWordsSet = new Set();
+
+        function formatLocalTime(isoStr) {
+            if (!isoStr) return "";
+            try {
+                const date = new Date(isoStr);
+                return date.toLocaleString();
+            } catch (e) { return ""; }
+        }
+
+        function renderTable() {
+            const tbody = document.getElementById('tableBody');
+            if (!tbody) return;
+            tbody.innerHTML = '';
+
+            const start = (currentPage - 1) * pageSize;
+            const end = start + pageSize;
+            const pageWords = filteredWords.slice(start, end);
+
+            pageWords.forEach(word => {
+                const row = document.createElement('tr');
+                row.setAttribute('data-word', word);
+                const cached = sessionResults[word];
+
+                row.innerHTML = `
+                    <td style="text-align: center;">
+                        <input type="checkbox" class="word-checkbox" data-word="${word}">
+                    </td>
+                    <td class="word-text" style="font-weight: 600;">${word}</td>
+                    <td class="status-cell">${cached ? `<span class="status-badge ${cached.is_known ? 'status-is-known' : 'status-is-unknown'}">${cached.status_code}</span>` : '<span class="status-badge status-checking">Pending</span>'}</td>
+                    <td class="result-cell" style="font-size: 0.8rem; opacity: 0.8;">
+                        <div>${cached ? cached.message : 'Waiting...'}</div>
+                        ${cached && cached.timestamp ? `<div style="font-size: 0.65rem; color: var(--text-muted); margin-top: 2px;">${formatLocalTime(cached.timestamp)}</div>` : ''}
+                    </td>
+                    <td class="action-cell">
+                        <div class="row-actions" style="display: flex; gap: 0.4rem;">
+                            <button type="button" class="btn-primary btn-check-row" 
+                                style="padding: 3px 8px; font-size: 0.65rem; margin: 0; background: ${cached ? '#94a3b8' : '#6366f1'};" 
+                                onclick="checkSingleWord('${word}')">${cached ? 'Re-check' : 'Check'}</button>
+                            <div class="save-actions" style="display: ${cached ? 'flex' : 'none'}; gap: 0.4rem;">
+                                <button type="button" class="btn-primary" style="padding: 3px 8px; font-size: 0.65rem; margin: 0; background: var(--accent-success);" onclick="quickAdd(this, '${word}', 'custom')">+ Custom</button>
+                                <button type="button" class="btn-primary" style="padding: 3px 8px; font-size: 0.65rem; margin: 0; background: var(--primary-color);" onclick="quickAdd(this, '${word}', 'common')">+ Common</button>
+                            </div>
+                        </div>
+                    </td>
+                `;
+                tbody.appendChild(row);
+            });
+
+            document.querySelectorAll('.pageInfo').forEach(el => {
+                el.innerText = `Page ${currentPage} of ${getTotalPages()} (${filteredWords.length} results)`;
+            });
+            updateKnownSummary();
+        }
+
+        async function quickAdd(btn, word, target) {
+            btn.disabled = true;
+            btn.innerText = '...';
+            const formData = new FormData();
+            formData.append('words_to_add', word);
+            formData.append('target', target);
+
+            try {
+                const response = await fetch('/save_words', { method: 'POST', body: formData });
+                if (response.ok) {
+                    btn.innerText = 'Saved';
+                    btn.style.opacity = '0.5';
+                    btn.onclick = null;
+                } else {
+                    btn.innerText = 'Err';
+                    btn.disabled = false;
+                }
+            } catch (err) {
+                btn.innerText = 'Err';
+                btn.disabled = false;
+            }
+        }
+
+        function updateKnownSummary() {
+            const area = document.getElementById('knownWordsArea');
+            const list = document.getElementById('knownWordsList');
+            if (knownWordsSet.size > 0) {
+                area.style.display = 'block';
+                list.innerText = Array.from(knownWordsSet).sort().join(', ');
+            } else { area.style.display = 'none'; }
+        }
+
+        async function checkSingleWord(manualWord = null) {
+            const wordInput = document.getElementById('singleCheckInput');
+            const word = (manualWord || wordInput.value).trim().toLowerCase();
+
+            if (!word) return;
+
+            // If manual input from box, clear it
+            if (!manualWord) wordInput.value = '';
+
+            const existingResult = sessionResults[word];
+            const isRecheck = !!existingResult;
+
+            // 1. Show checking status in UI
+            const rows = document.querySelectorAll(`tr[data-word="${word}"]`);
+            rows.forEach(r => {
+                r.querySelector('.status-cell').innerHTML = '<span class="status-badge status-checking">Checking...</span>';
+                const cb = r.querySelector('.word-checkbox');
+                if (cb) cb.checked = true;
+                const btn = r.querySelector('.btn-check-row');
+                if (btn) {
+                    btn.innerText = '...';
+                    btn.disabled = true;
+                }
+            });
+
+            // 2. Call API
+            try {
+                let url = `/api/validate_word?word=${encodeURIComponent(word)}`;
+                if (isRecheck) {
+                    url += `&force=true`;
+                    if (existingResult.source) {
+                        url += `&exclude=${existingResult.source}`;
+                    }
+                }
+
+                const response = await fetch(url);
+                const data = await response.json();
+
+                if (data.error) {
+                    alert("Error checking word: " + data.error);
+                    return;
+                }
+
+                // Update session results
+                sessionResults[word] = data;
+
+                // Update all rows containing this word
+                rows.forEach(r => updateRowWithResult(word, data));
+
+                // If word was NOT in the table (checked via input box), show result
+                if (rows.length === 0 && !manualWord) {
+                    alert(`Word: ${word}\nStatus: ${data.status_code}\nResult: ${data.message}`);
+                }
+            } catch (err) {
+                console.error(err);
+                alert("Failed to check word.");
+            } finally {
+                rows.forEach(r => {
+                    const btn = r.querySelector('.btn-check-row');
+                    if (btn) btn.disabled = false;
+                });
+            }
+        }
+
+        function toggleSelectAll(master) {
+            const cbs = document.querySelectorAll('.word-checkbox');
+            cbs.forEach(cb => {
+                cb.checked = master.checked;
+                // If checking all, maybe we want to trigger validation? 
+                // User said "how to check single... from checkbox"
+                // Probably better to just select them.
+            });
+        }
+
+        function changePage(delta) {
+            const next = currentPage + delta;
+            const total = getTotalPages();
+            if (next >= 1 && next <= total) {
+                currentPage = next;
+                renderTable();
+                document.querySelector('.log-scroll').scrollTop = 0;
+
+                // Only prefill if not currently in a rapid flow (which handles its own validation)
+                const btn = document.getElementById('startBtn');
+                if (!btn.disabled) {
+                    prefillFromCache();
+                }
+            }
+        }
+
+        function handleSearch() {
+            const query = document.getElementById('tableSearch').value.toLowerCase().trim();
+            if (!query) {
+                filteredWords = [...allWords];
+            } else {
+                filteredWords = allWords.filter(word => {
+                    const cached = sessionResults[word];
+                    const matchesWord = word.toLowerCase().includes(query);
+                    const matchesStatus = cached && cached.message && cached.message.toLowerCase().includes(query);
+                    const matchesSource = cached && cached.source && cached.source.toLowerCase().includes(query);
+                    return matchesWord || matchesStatus || matchesSource;
+                });
+            }
+            currentPage = 1;
+            renderTable();
+        }
+
+        async function validateWordsBatch(words) {
+            if (!words || words.length === 0) return {};
+            try {
+                const response = await fetch('/api/validate_batch', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ words: words })
+                });
+                return await response.json();
+            } catch (err) {
+                console.error("Batch Validation Error", err);
+                return {};
+            }
+        }
+
+        function updateRowWithResult(word, data) {
+            const row = document.querySelector(`tr[data-word="${word}"]`);
+            if (!row) return;
+
+            const sc = row.querySelector('.status-cell');
+            const rc = row.querySelector('.result-cell');
+
+            sessionResults[word] = data;
+            sc.innerHTML = `<span class="status-badge ${data.is_known ? 'status-is-known' : 'status-is-unknown'}">${data.status_code}</span>`;
+            rc.innerHTML = `
+                <div>${data.message}</div>
+                ${data.timestamp ? `<div style="font-size: 0.65rem; color: var(--text-muted); margin-top: 2px;">${formatLocalTime(data.timestamp)}</div>` : ''}
+            `;
+            if (data.is_known) {
+                knownWordsSet.add(word);
+                updateKnownSummary();
+            }
+
+            const ra = row.querySelector('.row-actions');
+            if (ra) {
+                const checkBtn = ra.querySelector('.btn-check-row');
+                if (checkBtn) {
+                    checkBtn.innerText = 'Re-check';
+                    checkBtn.style.background = '#94a3b8'; // Muted color for re-check
+                }
+                const saveActions = ra.querySelector('.save-actions');
+                if (saveActions) saveActions.style.display = 'flex';
+            }
+        }
+
+        let pageCycleCount = 0; // Track pages processed in this run
+
+        async function startValidation() {
+            const btn = document.getElementById('startBtn');
+            const autoOn = document.getElementById('autoProcess').checked;
+
+            btn.disabled = true;
+            btn.innerText = 'Rapid Processing...';
+
+            // 1. Process current page rows in BATCH
+            const rows = Array.from(document.querySelectorAll('#wordTable tbody tr'));
+            const wordsToValidate = rows
+                .map(r => r.getAttribute('data-word'))
+                .filter(w => !sessionResults[w]);
+
+            if (wordsToValidate.length > 0) {
+                const batchResults = await validateWordsBatch(wordsToValidate);
+                for (const word in batchResults) {
+                    updateRowWithResult(word, batchResults[word]);
+                }
+            } else {
+                // Ensure UI is updated for already cached words
+                rows.forEach(r => {
+                    const w = r.getAttribute('data-word');
+                    if (sessionResults[w]) updateRowWithResult(w, sessionResults[w]);
+                });
+            }
+
+            // 2. Perform categorized save for current page results - REMOVED for performance
+            // We now use periodic sync_cache instead to reduce disk I/O
+            /*
+            await saveByCategory('wiktionary', 'Wiktionary', true);
+            await saveByCategory('Scientific', 'Scientific', true);
+            await saveByCategory('General', 'General', true);
+            */
+
+            document.getElementById('bulkActions').style.display = 'flex';
+
+            btn.disabled = false;
+            btn.innerText = 'Start Page Rapid Flow';
+
+            // 3. Auto-Next with Throttling
+            if (autoOn) {
+                if (currentPage < totalPages) {
+                    pageCycleCount++;
+
+                    let waitTime = 300;
+                    if (pageCycleCount % 5 === 0) {
+                        waitTime = 5000; // Idle 5 seconds after every 5 pages
+                        console.log(`Phase Complete (5 pages). Syncing and auto-clearing memory...`);
+                        btn.innerText = 'Syncing & Clearing...';
+                        await syncCacheToFiles(true); // Persist results to disk
+                        clearSessionCache(true); // Dynamically clear browser memory
+                    } else {
+                        console.log(`Page ${currentPage} done. Waiting ${waitTime}ms...`);
+                        btn.innerText = 'Next Page...';
+                    }
+
+                    setTimeout(() => {
+                        if (!document.getElementById('autoProcess').checked) {
+                            btn.innerText = 'Start Page Rapid Flow';
+                            return;
+                        }
+                        changePage(1);
+                        startValidation(); // Recurse
+                    }, waitTime);
+                } else {
+                    alert("Rapid Flow Finished! Reached the last page.");
+                    await syncCacheToFiles(true); // Final sync
+                    document.getElementById('autoProcess').checked = false;
+                    pageCycleCount = 0;
+                }
+            } else {
+                pageCycleCount = 0;
+            }
+        }
+
+        function clearSessionCache(silent = false) {
+            if (!silent && !confirm("Clear session results and known words list from memory? (Does not affect saved files)")) {
+                return;
+            }
+
+            for (let key in sessionResults) delete sessionResults[key];
+            knownWordsSet.clear();
+            updateKnownSummary();
+            renderTable();
+
+            if (!silent) alert("Session memory cleared.");
+            else console.log("Memory dynamically cleared to prevent crash.");
+        }
+
+        async function saveByCategory(catOrId, label, isAuto = false) {
+            // Find words matching this category OR specific source ID
+            const verifiedWords = Object.keys(sessionResults).filter(word => {
+                const res = sessionResults[word];
+                return res.status_code === 200 && (res.category === catOrId || res.source === catOrId);
+            });
+
+            if (verifiedWords.length === 0) {
+                if (!isAuto) alert(`No ${label} words found to save.`);
+                return;
+            }
+
+            // Determine target filename (General -> primary, Wiktionary -> wiktionary, Scientific -> medical/biology)
+            // For simplicity, we'll map the categories/ids to the backend target IDs
+            let targetId = 'primary';
+            if (catOrId === 'Scientific') targetId = 'medical'; // Both biology/medical save to scientific.txt in backend
+            if (catOrId === 'wiktionary') targetId = 'wiktionary';
+            if (catOrId === 'secondary') targetId = 'secondary';
+
+            const formData = new FormData();
+            verifiedWords.forEach(w => formData.append('words', w));
+            formData.append('target', targetId);
+
+            try {
+                const response = await fetch('/save_verified', { method: 'POST', body: formData });
+                const data = await response.json();
+                if (data.success && !isAuto) {
+                    alert(`Added ${data.count} words to ${label} storage.`);
+                }
+            } catch (err) {
+                console.error('Save Error', err);
+            }
+        }
+
+        async function syncCacheToFiles(silent = false) {
+            const btn = document.getElementById('syncBtn');
+            if (!silent) {
+                btn.disabled = true;
+                btn.innerText = 'Syncing...';
+            }
+
+            try {
+                const response = await fetch('/api/sync_cache', { method: 'POST' });
+                const data = await response.json();
+                if (data.success && !silent) {
+                    let msg = `Sync Complete!\nTotal New Words Added: ${data.total_added}\n\nBreakdown:`;
+                    data.details.forEach(d => {
+                        if (d.added > 0) msg += `\n- ${d.file}: ${d.added}`;
+                    });
+                    alert(msg);
+                } else if (data.success && silent) {
+                    console.log(`Auto-sync complete: ${data.total_added} words moved to files.`);
+                }
+            } catch (err) {
+                console.error(err);
+                if (!silent) alert("Sync Failed. Check console.");
+            } finally {
+                if (!silent) {
+                    btn.disabled = false;
+                    btn.innerText = 'Sync Cache -> Files';
+                }
+            }
+        }
+
+        async function prefillFromCache() {
+            const rows = document.querySelectorAll('#wordTable tbody tr');
+            const wordsOnPage = Array.from(rows).map(r => r.getAttribute('data-word'));
+            const wordsToCheck = wordsOnPage.filter(w => !sessionResults[w]);
+
+            if (wordsToCheck.length > 0) {
+                const batchResults = await validateWordsBatch(wordsToCheck);
+                for (const word in batchResults) {
+                    const data = batchResults[word];
+                    if (data.is_known || data.source) {
+                        updateRowWithResult(word, data);
+                    }
+                }
+            }
+        }
+
+        console.log("%c Word Compare Tool ", "background: #6366f1; color: white; font-weight: bold; padding: 2px 4px; border-radius: 3px;");
+        console.log(`Version: {{ version }}`);
+        console.log(`Core Last Update: {{ last_update }}`);
+
+        renderTable();
+        setTimeout(prefillFromCache, 500);
+    </script>
+</body>
+
+</html>
